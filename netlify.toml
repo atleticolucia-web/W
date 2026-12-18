@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[[redirects]]
+  from = "/nuestro_2026_wrapped (2).html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/nuestro_2026_wrapped (2)"
+  to = "/"
+  status = 301
