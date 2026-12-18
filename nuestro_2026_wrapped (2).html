@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a12">
+  <title>Nuestro año · Wrapped</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root{--bg:#090a12;--panel:#121522;--panel2:#191d2d;--text:#f4f0f3;--muted:#a6a4b4;--pink:#f1a8c4;--violet:#a99af7;--line:#ffffff16}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30213c 0,transparent 36%),radial-gradient(ellipse at 95% 35%,#19294a 0,transparent 32%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1080px,90%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:var(--muted);font-size:.85rem}.brand{color:var(--text);font-weight:700;letter-spacing:.12em;font-size:.75rem}.nav a:hover{color:var(--pink)}
+    .hero{min-height:84vh;display:grid;align-content:center;text-align:center;padding:70px 0 90px;position:relative}.eyebrow{color:var(--pink);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700}.hero h1{font:600 clamp(3.2rem,10vw,7.5rem)/.98 'Playfair Display',serif;margin:22px 0}.hero h1 span{display:block;color:var(--pink);font-style:italic}.subtitle{color:var(--muted);max-width:520px;margin:12px auto 28px}.pill{display:inline-flex;border:1px solid #ffffff25;border-radius:99px;padding:10px 18px;color:#e8dce8;font-size:.82rem;background:#ffffff08}.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:.75rem;letter-spacing:.12em}
+    section{padding:76px 0}.section-top{margin-bottom:28px}.kicker{color:var(--pink);font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;font-weight:700}.section-title{font:600 clamp(2rem,5vw,3.3rem) 'Playfair Display',serif;margin:8px 0}.section-desc{color:var(--muted);max-width:590px;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stat,.card{background:linear-gradient(145deg,#ffffff0c,#ffffff04);border:1px solid var(--line);border-radius:20px;padding:24px}.stat strong{display:block;font:600 clamp(2rem,5vw,3.1rem) 'Playfair Display',serif;color:var(--pink)}.stat span{color:var(--muted);font-size:.85rem}
+    .quote{margin:26px 0 0;padding:26px;border-left:2px solid var(--pink);background:#ffffff08;border-radius:0 16px 16px 0;font:italic 1.25rem 'Playfair Display',serif;color:#f0dce8}
+    .timeline{display:grid;gap:14px}.moment{display:grid;grid-template-columns:130px 1fr;gap:22px;padding:22px;border:1px solid var(--line);border-radius:18px;background:#ffffff08}.date{color:var(--pink);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding-top:4px}.moment h3{margin:0 0 5px;font-size:1.05rem}.moment p{margin:0;color:var(--muted);font-size:.92rem}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{aspect-ratio:4/5;border-radius:18px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(145deg,#37283f,#1d2c49);display:grid;place-items:center;text-align:center;padding:18px;color:#ffffffb8}.photo:nth-child(2n){background:linear-gradient(145deg,#3b2940,#24213b)}.photo small{display:block;color:#ffffff80;margin-top:6px}.photo img{cursor:zoom-in}.photo-lightbox{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:24px;background:#000d;cursor:zoom-out}.photo-lightbox.is-open{display:grid}.photo-lightbox img{max-width:min(92vw,1100px);max-height:92vh;object-fit:contain;border-radius:14px;box-shadow:0 20px 70px #000}.photo-lightbox button{position:absolute;top:18px;right:22px;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff20;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card h3{font:600 1.45rem 'Playfair Display',serif;margin:0 0 12px}.card p{color:var(--muted);margin:0}.taglist{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{padding:7px 12px;border:1px solid #ffffff20;border-radius:99px;color:#e9dbe8;font-size:.78rem}
+    .letter{background:linear-gradient(135deg,#211a2d,#171d30);border:1px solid #ffffff1c;border-radius:24px;padding:clamp(25px,6vw,55px);text-align:center}.letter p{max-width:680px;margin:14px auto;color:#d0cbd8}.letter .sign{font:italic 1.5rem 'Playfair Display',serif;color:var(--pink);margin-top:24px}
+    footer{text-align:center;padding:40px 0 55px;color:var(--muted);font-size:.8rem}footer span{color:var(--pink)}
+    @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(2,1fr)}.moment{grid-template-columns:1fr;gap:5px}.two{grid-template-columns:1fr}.nav{gap:12px}.nav .links{display:none}}
+    @media(max-width:420px){.gallery{grid-template-columns:1fr 1fr}.stat{padding:18px}.photo{aspect-ratio:3/4}}
+
+.ig-chat {
+  max-width: 380px;
+  margin: 30px auto;
+  background: #101018;
+  border: 1px solid #ffffff20;
+  border-radius: 22px;
+  overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 15px 50px #0006;
+}
+
+.ig-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #ffffff15;
+}
+
+.ig-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#f1a8c4,#9276e9);
+  font-size: 22px;
+}
+
+.ig-header strong,
+.ig-header small {
+  display: block;
+}
+
+.ig-header small {
+  color: #888;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.ig-icons {
+  margin-left: auto;
+  color: #d8a4c5;
+  font-size: 19px;
+}
+
+.ig-date,
+.ig-time {
+  text-align: center;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin: 22px 0;
+}
+
+.ig-messages {
+  padding: 0 15px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ig-msg {
+  padding: 11px 15px;
+  border-radius: 19px;
+  max-width: 78%;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.received {
+  align-self: flex-start;
+  background: #292936;
+  border-bottom-left-radius: 5px;
+}
+
+.sent {
+  align-self: flex-end;
+  background: linear-gradient(135deg,#9b72dc,#dc91b9);
+  border-bottom-right-radius: 5px;
+}
+
+.ig-heart {
+  text-align: center;
+  color: #ed91bd;
+  font-size: 24px;
+  margin: 8px;
+}
+
+.ig-input {
+  margin: 0 12px 12px;
+  padding: 12px 15px;
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+  display: flex;
+  justify-content: space-between;
+  color: #888;
+  font-size: 13px;
+}
+
+
+.wa-chat {
+  max-width: 390px;
+  margin: 30px auto;
+  background: #0b141a;
+  border: 1px solid #ffffff15;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #e9edef;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 15px 50px #0007;
+}
+
+.wa-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  background: #202c33;
+}
+
+.wa-back {
+  font-size: 27px;
+  color: #aebac1;
+}
+
+.wa-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#d9a1c5,#7768b8);
+  font-size: 22px;
+}
+
+.wa-user strong,
+.wa-user small {
+  display: block;
+}
+
+.wa-user strong {
+  font-size: 14px;
+}
+
+.wa-user small {
+  color: #aebac1;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.wa-actions {
+  margin-left: auto;
+  color: #c5d0d5;
+  font-size: 16px;
+}
+
+.wa-date {
+  width: fit-content;
+  margin: 20px auto;
+  padding: 6px 12px;
+  background: #182229;
+  border-radius: 8px;
+  color: #b6c1c7;
+  font-size: 10px;
+}
+
+.wa-messages {
+  padding: 0 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.wa-msg {
+  max-width: 80%;
+  padding: 9px 10px 6px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  position: relative;
+}
+
+.wa-msg.received {
+  align-self: flex-start;
+  background: #202c33;
+  border-top-left-radius: 2px;
+}
+
+.wa-msg.sent {
+  align-self: flex-end;
+  background: #294d45;
+  border-top-right-radius: 2px;
+}
+
+.wa-meta {
+  display: block;
+  text-align: right;
+  font-size: 9px;
+  color: #aebac1;
+  margin-top: 4px;
+}
+
+.wa-meta b {
+  color: #53bdeb;
+  margin-left: 3px;
+}
+
+.wa-input {
+  margin: 0 9px 10px;
+  padding: 10px;
+  background: #202c33;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #aebac1;
+  font-size: 13px;
+}
+
+.wa-input div {
+  flex: 1;
+}
+
+.wa-mic {
+  background: #a98ae8;
+  color: #111;
+  padding: 9px;
+  border-radius: 50%;
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <div class="brand">LS · YEAR RECAP</div>
+    <div class="links"><a href="#momentos">Momentos</a>　·　<a href="#galeria">Galería</a>　·　<a href="#carta">La carta</a></div>
+    <div>2026 ✦</div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow">Una pequeña cápsula del tiempo</div>
+      <h1> nuestro <span>2026.</span></h1>
+      <p class="subtitle">Un año lleno de momentos, canciones, tonterías y recuerdos que quiero guardar contigo.</p>
+      <a class="pill" href="#resumen">Reproducir nuestros recuerdos ↓</a>
+      <div class="scroll">DESLIZA PARA VER NUESTRO AÑO</div>
+    </section>
+
+    <section id="resumen" class="wrap">
+      <div class="section-top"><div class="kicker">01 / En cifras</div><h2 class="section-title">Nuestro año, resumido.</h2><p class="section-desc">Algunas estadísticas completamente científicas (o eso diremos).</p></div>
+      <div class="stats">
+        <div class="stat"><strong>346</strong><span> días compartiendo esta historia</span></div>
+        <div class="stat"><strong>1000</strong><span> llamadas que no quería terminar</span></div>
+        <div class="stat"><strong>208</strong><span> fotos guardadas</span></div>
+        <div class="stat"><strong>∞</strong><span> ganas de verte</span></div>
+      </div>
+      <div class="quote">“W ∞”</div>
+    </section>
+
+    <section id="momentos" class="wrap">
+      <div class="section-top"><div class="kicker">02 / El recorrido</div><h2 class="section-title">Capítulos de nosotros.</h2><p class="section-desc">Los momentos que hicieron que este año fuera nuestro.</p></div>
+      <div class="timeline">
+        <article class="moment"><div class="date">5 de ENERO · MES</div><div><h3>El día que nos conocimos</h3><p>Puse una W en notas y apareciste tu</p></div></article>
+        <article class="moment"><div class="date">6 de ENERO · MES</div><div><h3>Nuestro primer dia</h3><p>Hola, bella dama, debido a esta situación en la que nos encontramos, y aun con el escaso tiempo en el que se cruzan nuestros caminos, usted es de mi agrado y yo soy del suyo, quiza debieremos conocernos en mas profundidad, pero me arriesgaría a decir que es usted magneficiente y he de tomar la iniciativa en este asunto, me dejaria usted domesticar su pequeño monstruo, o al menos hacer el intento (me molas)?</p></div></article>
+        <article class="moment"><div class="date">5 de ABRIL · MES</div><div><h3>El primer día que nos conocimos en persona</h3><p>Fui a Alicante sin saber que me iba a encontrar, y me encotre lo mejor que podria haberme encontrado</p></div></article>
+        <article class="moment"><div class="date"> 28 de MAYO · MES</div><div><h3>Mi graduación</h3><p>No llegaste a tiempo pero igualmente fue precioso</p></div></article>
+        <article class="moment"><div class="date"> 23 de JUNIO-25AGOSTO · MES</div><div><h3>Nuestro primer verano juntos</h3><p>El mejor verano de mi vida.</p></div></article>
+       
+      </div>
+    </section>
+
+    <section id="galeria" class="wrap">
+      <div class="section-top"><div class="kicker">03 / En imágenes</div><h2 class="section-title">Pequeños instantes.</h2><p class="section-desc">Salimos preciosos (Hugo también)</p></div>
+      <div class="gallery">
+        <div class="photo"><img src="IMG_1.PNG" alt="Foto 1" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_2.PNG" alt="Foto 2" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_3.PNG" alt="Foto 3" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_4.PNG" alt="Foto 4" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_5.PNG" alt="Foto 5" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_6.PNG" alt="Foto 6" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_7.PNG" alt="Foto 7" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_8.PNG" alt="Foto 8" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_9.PNG" alt="Foto 9" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_10.PNG" alt="Foto 10" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_11.PNG" alt="Foto 11" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_12.PNG" alt="Foto 12" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_13.PNG" alt="Foto 13" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_14.PNG" alt="Foto 14" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_15.PNG" alt="Foto 15" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_16.PNG" alt="Foto 16" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_17.PNG" alt="Foto 17" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_18.PNG" alt="Foto 18" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_19.PNG" alt="Foto 19" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_20.PNG" alt="Foto 20" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_21.PNG" alt="Foto 21" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_22.PNG" alt="Foto 22" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_23.PNG" alt="Foto 23" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_24.PNG" alt="Foto 24" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="photo"><img src="IMG_25.PNG" alt="Foto 25" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div>
+      </div>
+    </section>
+
+    <div class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada" aria-hidden="true">
+      <button type="button" aria-label="Cerrar imagen">&times;</button>
+      <img src="" alt="">
+    </div>
+
+    <section class="wrap">
+      <div class="section-top"><div class="kicker">04 / Datos importantes</div><h2 class="section-title">Cosas muy nuestras.</h2></div>
+      <div class="two">
+        <div class="card"><h3>La banda sonora</h3><p>🎧 Intentamos hacer una lista de Spotify<br>🎧 La mitad de mis canciones eran de Gaga<br>🎧 California girls es un temazo</p><div class="taglist"><span class="tag">Un desastre</span><span class="tag">Pero increible</span></div></div>
+        <div class="card"><h3>Premios del año</h3><p>🏆 Mejor momento: Comer helado y jugar<br>🏆 Mayor tontería: Muchas<br>🏆 Persona más bonita: Tú<br>🏆 Próximo plan: Verte cuanto antes</p></div>
+      </div>
+    </section>
+
+<div class="section-top wrap"><div class="kicker">05 / Chats destacados</div><h2 class="section-title">Los primeros chats.</h2></div>
+<div class="ig-chat">
+  <div class="ig-header">
+    <div class="ig-avatar">♡</div>
+    <div>
+      <strong>Saúlmñz</strong>
+      <small>Activo/a hace un rato</small>
+    </div>
+    <span class="ig-icons">⌕  ☎</span>
+  </div>
+
+  <div class="ig-date">5 DE ENERO DE 2026</div>
+
+  <div class="ig-messages">
+    <div class="ig-time">23:39</div>
+
+    <div class="ig-msg sent">
+      Sip w
+    </div>
+
+        <div class="ig-msg sent">
+      Q en la otra cuenta no me deja hablar JAJAJAJ
+    </div>
+
+    <div class="ig-msg received">
+      Uiba
+    </div>
+
+    <div class="ig-msg received">
+      Tu eres tú
+    </div>
+
+    <div class="ig-msg received">
+      Claro
+    </div>
+
+    <div class="ig-msg received">
+     Ignora la gilipollez q acabo de decir
+    </div>
+
+    <div class="ig-msg received">
+      Pero la pregunta es, porque w?
+    </div>
+
+    <div class="ig-msg sent">
+      JAJJAA
+    </div>
+
+    <div class="ig-msg sent">
+     Por una canción jajaja
+    </div>
+
+    <div class="ig-msg received">
+  Como siempre dandolo todo
+    </div>
+
+    <div class="ig-heart">♥</div>
+  </div>
+
+  <div class="ig-input">
+    <span>☺</span>
+    <div>Mensaje...</div>
+    <span>♡</span>
+  </div>
+</div>
+
+
+<div class="wa-chat">
+  <div class="wa-header">
+    <span class="wa-back">‹</span>
+    <div class="wa-avatar">♡</div>
+    <div class="wa-user">
+      <strong>Saúl💕💕</strong>
+      <small>en línea</small>
+    </div>
+    <div class="wa-actions">▢　☎　⋮</div>
+  </div>
+
+  <div class="wa-date">6 de enero de 2026</div>
+
+  <div class="wa-messages">
+    <div class="wa-msg received">
+      Esq nose, ayer hablando contigo estuve super guay
+      <span class="wa-meta">14:17</span>
+    </div>
+
+        <div class="wa-msg received">
+      Como si conociese alguien q me encaja
+      <span class="wa-meta">14:17</span>
+    </div>
+
+    <div class="wa-msg sent">
+      Me pasó lo mismo
+      <span class="wa-meta">14:17 <b>✓✓</b></span>
+    </div>
+
+        <div class="wa-msg sent">
+      Sisisi
+      <span class="wa-meta">14:17 <b>✓✓</b></span>
+    </div>
+
+    <div class="wa-msg received">
+      Y bueno, andando en circulos no se llega a ninguna parte
+      <span class="wa-meta">14:17</span>
+    </div>
+
+    <div class="wa-msg sent">
+      Exacto
+      <span class="wa-meta">14:18<b>✓✓</b></span>
+    </div>
+
+  <div class="wa-input">
+    <span>☺</span>
+    <div>Mensaje</div>
+    <span>📎</span>
+    <span>📷</span>
+    <span class="wa-mic">🎙</span>
+  </div>
+</div>
+
+
+    <script>
+      const photoLightbox = document.querySelector('.photo-lightbox');
+      const photoLightboxImage = photoLightbox.querySelector('img');
+      const photoLightboxClose = photoLightbox.querySelector('button');
+
+      function closePhotoLightbox() {
+        photoLightbox.classList.remove('is-open');
+        photoLightbox.setAttribute('aria-hidden', 'true');
+        photoLightboxImage.removeAttribute('src');
+        photoLightboxImage.alt = '';
+      }
+
+      document.querySelectorAll('.photo img').forEach((image) => {
+        image.addEventListener('click', () => {
+          photoLightboxImage.src = image.src;
+          photoLightboxImage.alt = image.alt;
+          photoLightbox.classList.add('is-open');
+          photoLightbox.setAttribute('aria-hidden', 'false');
+          photoLightboxClose.focus();
+        });
+      });
+
+      photoLightboxClose.addEventListener('click', closePhotoLightbox);
+      photoLightbox.addEventListener('click', (event) => {
+        if (event.target === photoLightbox) closePhotoLightbox();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && photoLightbox.classList.contains('is-open')) closePhotoLightbox();
+      });
+    </script>
+</body>
+</html>
